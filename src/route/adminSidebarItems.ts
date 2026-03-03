@@ -1,4 +1,5 @@
 
+import AddDivision from "@/page/Admin/AddDivision";
 import AddTour from "@/page/Admin/AddTour";
 import AddTourType from "@/page/Admin/AddTourType";
 import type { ISidebarItem } from "@/types";
@@ -33,9 +34,9 @@ export const adminSidebarItems: ISidebarItem[] = [
         component: AddTour,
       },
       {
-        title: "Habi Jabi",
-        url: "/admin/habijabi",
-        component: AddTour,
+        title: "Add division",
+        url: "/admin/add-division",
+        component: AddDivision,
       },
     ],
   },
