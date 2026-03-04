@@ -13,17 +13,21 @@ import Unauthorized from "@/page/Unauthorized";
 import { withAuth } from "@/utils/withAuth";
 import type { TRole } from "@/types";
 import { role } from "@/constants/role";
+import HomePage from "@/page/HomePage";
+import Tours from "@/page/Tours";
+import TourDetails from "@/page/TourDetails";
+import Booking from "@/page/Booking";
 
 export const router = createBrowserRouter([
   {
     Component: App,
     path: "/",
-    // children: [
-    //   {
-    //     Component: About,
-    //     path: "about",
-    //   },
-    // ],
+    children: [
+      {
+        index:true,
+       Component: HomePage,
+      },
+    ],
   },
 
   {
@@ -42,6 +46,7 @@ export const router = createBrowserRouter([
       ...generateRoutes(userSidebarItems),
     ],
   },
+  
    {
     Component: Login,
     path: "/login",
@@ -59,5 +64,17 @@ export const router = createBrowserRouter([
 ,
     path:"/unauthorized"
   },
+  {
+    Component:Tours,
+    path:"/tours"
+  },
+  {
+    Component:TourDetails,
+    path:"/tours/:id"
+  },
+  {
+    Component: withAuth(Booking),
+    path:"/booking/:id"
+  }
   
 ]);
