@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useCreateBookingMutation } from "@/redux/features/booking/booking.api";
+
 import { useGetAllToursQuery } from "@/redux/features/Tour/tour.api";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
@@ -13,6 +14,8 @@ export default function Booking() {
   const { id } = useParams();
   const { data, isLoading, isError } = useGetAllToursQuery({ _id: id });
   const [createBooking] = useCreateBookingMutation();
+  
+  
 
   const tourData = data?.[0];
 

@@ -72,9 +72,19 @@ export const router = createBrowserRouter([
     Component:TourDetails,
     path:"/tours/:id"
   },
+  
   {
     Component: withAuth(Booking),
     path:"/booking/:id"
-  }
+  },
+
+   {
+    Component: Success,
+    path: "/payment/success",
+  },
+  {
+    Component: Fail,
+    path: "/payment/fail",
+  },
   
 ]);
